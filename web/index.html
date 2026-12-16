@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSerial Scope — ESP32 / Arduino Canlı Osiloskop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">WEB SERIAL API + PYTHON ANALİZ MOTORU</div>
+        <h1>📡 WebSerial Scope</h1>
+      </div>
+      <div class="controls-row">
+        <select id="baud-rate" title="Baud Hızı">
+          <option value="9600">9600 baud</option>
+          <option value="57600">57600 baud</option>
+          <option value="115200" selected>115200 baud</option>
+          <option value="921600">921600 baud</option>
+        </select>
+        <button id="btn-serial-connect" class="btn primary">🔌 Seri Porta Bağlan</button>
+        <button id="btn-sim-run" class="btn accent">▶ Demo Simülasyon</button>
+        <button id="btn-pause" class="btn">⏸ Duraklat</button>
+        <button id="btn-export-csv" class="btn">⬇ CSV İndir</button>
+      </div>
+    </header>
+
+    <div class="sim-bar card">
+      <label>Dalga Şekli
+        <select id="sim-wave">
+          <option value="mixed" selected>Karma Harmonik + PWM</option>
+          <option value="sine">Sinüs (AC)</option>
+          <option value="square">Kare / PWM</option>
+          <option value="triangle">Üçgen Dalga</option>
+          <option value="rlc_ring">RLC Sönümlü Salınım</option>
+        </select>
+      </label>
+      <label>Frekans (Hz)<input id="sim-freq" type="number" step="0.5" value="5" /></label>
+      <label>Örnekleme (Hz)<input id="sim-fs" type="number" step="10" value="200" /></label>
+      <label>Gürültü (V)<input id="sim-noise" type="number" step="0.01" value="0.04" /></label>
+      <div class="status-badge" id="conn-status">Hazır (Demo Modu Kullanılabilir)</div>
+    </div>
+
+    <section class="card scope-card">
+      <div class="scope-header">
+        <h2>Canlı Çok Kanallı Osiloskop</h2>
+        <div class="legend">
+          <span class="dot ch1"></span> CH1 (Ana Sinyal)
+          <span class="dot ch2"></span> CH2 (Yardımcı)
+        </div>
+      </div>
+      <canvas id="scope-canvas" width="960" height="360"></canvas>
+      <div class="stats-grid" id="channel-stats"></div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="card">
+        <h2>Seri Komut Konsolu (TX / RX)</h2>
+        <div class="tx-row">
+          <input id="tx-input" type="text" placeholder="Örn: RATE 20 veya LED ON" />
+          <button id="btn-send-cmd" class="btn primary">Gönder</button>
+          <button class="btn quick-cmd" data-cmd="LED ON">LED ON</button>
+          <button class="btn quick-cmd" data-cmd="LED OFF">LED OFF</button>
+        </div>
+        <pre id="serial-log" class="serial-log"></pre>
+      </article>
+
+      <article class="card">
+        <h2>Özel Telemetri Metni Ayrıştır (Python API)</h2>
+        <textarea id="raw-parse-input" rows="6">t=0,ch1=1.25,ch2=3.10
+t=10,ch1=2.40,ch2=2.85
+{"t":20,"ch1":3.05,"ch2":1.95}
+30,1.80,1.40</textarea>
+        <button id="btn-parse-raw" class="btn primary full-w">Satırları Ayrıştır &amp; Çiz</button>
+      </article>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
